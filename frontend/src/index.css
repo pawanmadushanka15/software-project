@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-50: #fefce8;
+  --color-gold-100: #fef9c3;
+  --color-gold-200: #fef08a;
+  --color-gold-300: #fde047;
+  --color-gold-400: #f5c542;
+  --color-gold-500: #d4a843;
+  --color-gold-600: #b8860b;
+  --color-gold-700: #92700c;
+  --color-gold-800: #6b5310;
+  --color-gold-900: #4a3a0e;
+
+  --color-dark-50: #f5f5f5;
+  --color-dark-100: #e5e5e5;
+  --color-dark-200: #d4d4d4;
+  --color-dark-300: #a3a3a3;
+  --color-dark-400: #737373;
+  --color-dark-500: #525252;
+  --color-dark-600: #404040;
+  --color-dark-700: #303030;
+  --color-dark-800: #1a1a1a;
+  --color-dark-900: #0a0a0a;
+  --color-dark-950: #050505;
+
+  --font-family-heading: 'Playfair Display', serif;
+  --font-family-body: 'Inter', sans-serif;
+}
+
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-body);
+  background-color: var(--color-dark-950);
+  color: #e5e5e5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+/* ============================================
+   SHARED SPACING SYSTEM
+   ============================================ */
+
+/* Section wrapper — use on every major page <section> */
+.section-padding {
+  padding-top: 3rem;     /* py-12 */
+  padding-bottom: 3rem;
+}
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 4rem;   /* md:py-16 */
+    padding-bottom: 4rem;
+  }
+}
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-top: 5rem;   /* lg:py-20 */
+    padding-bottom: 5rem;
+  }
+}
+
+/* Content container — use inside every section */
+.content-container {
+  max-width: 80rem;      /* max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;    /* px-4 */
+  padding-right: 1rem;
+}
+@media (min-width: 640px) {
+  .content-container {
+    padding-left: 1.5rem;  /* sm:px-6 */
+    padding-right: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .content-container {
+    padding-left: 2rem;    /* lg:px-8 */
+    padding-right: 2rem;
+  }
+}
+
+/* ============================================
+   CUSTOM UTILITIES
+   ============================================ */
+
+.glass {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 168, 67, 0.15);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, #d4a843, #f5c542);
+}
+
+.gradient-dark {
+  background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #d4a843, #f5c542);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(212, 168, 67, 0.15);
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 168, 67, 0.1) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
